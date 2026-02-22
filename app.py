@@ -1,6 +1,6 @@
 import streamlit as st
 from crewai import Agent, Task, Crew
-from crewai.llms import OpenAI
+from langchain_openai import ChatOpenAI
 from datetime import datetime, timedelta
 import os
 
@@ -12,7 +12,7 @@ st.session_state.setdefault("trip_plan", None)
 
 # ── Agents ─────────────────────────────────────────────────────────────────
 def create_agents(api_key: str):
-    llm = OpenAI(model="gpt-4o-mini", api_key=api_key)
+    llm = ChatOpenAI(model="gpt-4o-mini", api_key=api_key)
 
     city_expert = Agent(
         role="City Information Expert",
